@@ -1,0 +1,26 @@
+# Versi API Kubernetes yang digunakan untuk mendefinisikan Service
+apiVersion: v1
+
+# Jenis objek
+kind: Service
+
+# Metadata untuk memberikan informasi tambahan tentang objek
+metadata:
+  # Nama Service
+  name: shipping-service
+
+# Spesifikasi konfigurasi Service
+spec:
+  # Selektor untuk menentukan pod-pod mana yang akan di-handle oleh Service
+  selector:
+    # Label pod yang akan di-handle oleh Service
+    app: shipping-service
+
+  # Konfigurasi port yang akan di-expose oleh Service
+  ports:
+  # Protokol port
+  - protocol: TCP
+    # Port yang akan di-expose di Service
+    port: 3001
+    # Port target yang di-redirect ke pod-pod yang sesuai dengan selektor di atas
+    targetPort: 3001

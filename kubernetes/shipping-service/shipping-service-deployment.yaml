@@ -1,0 +1,47 @@
+# Versi API Kubernetes yang digunakan untuk mendefinisikan Deployment
+apiVersion: apps/v1
+
+# Jenis objek
+kind: Deployment
+
+# Metadata untuk memberikan informasi tambahan tentang objek
+metadata:
+  # Nama Deployment
+  name: shipping-service
+
+# Spesifikasi konfigurasi Deployment
+spec:
+  # Jumlah replika yang diinginkan untuk dikerjakan
+  replicas: 1
+
+  # Selektor untuk menentukan pod-pod mana yang diatur oleh Deployment
+  selector:
+    matchLabels:
+      # Label pod yang diatur oleh Deployment
+      app: shipping-service
+
+  # Template untuk membuat pod-pod yang akan diatur oleh Deployment
+  template:
+    metadata:
+      # Label untuk pod-pod yang dibuat oleh template
+      labels:
+        app: shipping-service
+
+    # Spesifikasi pod yang akan dibuat
+    spec:
+      # Kontainer-kontainer yang akan dijalankan dalam pod
+      containers:
+        - name: shipping-service
+          # Nama kontainer
+          image: ghcr.io/aldamrtz/a433-microservices/shipping-service:latest
+          # Image Docker yang digunakan untuk kontainer
+          ports:
+            - containerPort: 3001
+          # Port yang akan terbuka di dalam kontainer
+          env:
+            - name: PORT
+              # Nilai variabel PORT
+              value: "3001"
+            - name: AMQP_URL
+              # Nilai variabel AMQP_URL
+              value: "amqp://guest:guest@rabbitmq:5672"

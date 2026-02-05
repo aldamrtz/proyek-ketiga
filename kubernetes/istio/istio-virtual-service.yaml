@@ -1,0 +1,46 @@
+# Versi API Istio yang digunakan untuk mendefinisikan VirtualService
+apiVersion: networking.istio.io/v1beta1
+
+# Jenis objek
+kind: VirtualService
+
+# Metadata untuk memberikan informasi tambahan tentang objek
+metadata:
+  # Nama VirtualService
+  name: ecommerce-virtual-service
+
+# Spesifikasi konfigurasi VirtualService
+spec:
+  # Hosts yang di-izinkan untuk di-handle oleh VirtualService
+  hosts:
+    - "*"
+  
+  # Gateways yang terkait dengan VirtualService
+  gateways:
+    - ecommerce-gateway
+
+  # Konfigurasi aturan rute HTTP
+  http:
+    # Aturan pertama: Jika URI tepat "/order"
+    - match:
+        - uri:
+            exact: /order
+    
+      # Rute untuk mengarahkan lalu lintas ke layanan "order-service" di port 3000
+      route:
+        - destination:
+            host: order-service
+            port:
+              number: 3000
+
+    # Aturan kedua: Jika URI tepat "/shipping"
+    - match:
+        - uri:
+            exact: /shipping
+    
+      # Rute untuk mengarahkan lalu lintas ke layanan "shipping-service" di port 3001
+      route:
+        - destination:
+            host: shipping-service
+            port:
+              number: 3001

@@ -1,0 +1,32 @@
+# Versi API Istio yang digunakan untuk mendefinisikan Gateway
+apiVersion: networking.istio.io/v1alpha3
+
+# Jenis objek
+kind: Gateway
+
+# Metadata untuk memberikan informasi tambahan tentang objek
+metadata:
+  # Nama Gateway
+  name: ecommerce-gateway
+
+# Spesifikasi konfigurasi Gateway
+spec:
+  # Selector untuk memilih pod-pod yang akan di-associate dengan Gateway
+  selector:
+    # Memilih pod dengan label "istio: ingressgateway"
+    istio: ingressgateway
+
+  # Konfigurasi server-server yang akan di-handle oleh Gateway
+  servers:
+    # Hosts yang di-izinkan untuk di-handle oleh Gateway
+    - hosts:
+        - "*"
+    
+      # Konfigurasi port untuk server
+      port:
+        # Nomor port
+        number: 80
+        # Nama port
+        name: http
+        # Protokol yang digunakan
+        protocol: HTTP

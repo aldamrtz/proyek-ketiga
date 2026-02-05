@@ -1,0 +1,39 @@
+# Versi API Kubernetes yang digunakan untuk mendefinisikan Service
+apiVersion: v1
+
+# Jenis objek
+kind: Service
+
+# Metadata untuk memberikan informasi tambahan tentang objek
+metadata:
+  # Nama Service
+  name: rabbitmq
+
+# Spesifikasi konfigurasi Service
+spec:
+  # Selektor untuk menentukan pod-pod mana yang akan di-handle oleh Service ini
+  selector:
+    # Label pod yang akan di-handle oleh Service ini, dalam hal ini, "app: rabbitmq"
+    app: rabbitmq
+
+  # Konfigurasi port yang akan di-expose oleh Service
+  ports:
+    - name: amqp
+      # Protokol port
+      protocol: TCP
+
+      # Port yang akan di-expose di Service
+      port: 5672
+
+      # Port target yang di-redirect ke pod-pod yang sesuai dengan selektor di atas
+      targetPort: 5672
+
+    - name: management
+      # Protokol port
+      protocol: TCP
+
+      # Port yang akan di-expose di Service
+      port: 15672
+
+      # Port target yang di-redirect ke pod-pod yang sesuai dengan selektor di atas
+      targetPort: 15672

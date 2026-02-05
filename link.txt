@@ -1,0 +1,7 @@
+Github repository order-service: https://github.com/aldamrtz/a433-microservices/tree/order-service
+
+Github repository shipping-service: https://github.com/aldamrtz/a433-microservices/tree/shipping-service
+
+GitHub Packages karsajobs: https://github.com/users/aldamrtz/packages/container/package/a433-microservices/order-service
+
+GitHub Packages karsajobs-ui: https://github.com/users/aldamrtz/packages/container/package/a433-microservices/shipping-service

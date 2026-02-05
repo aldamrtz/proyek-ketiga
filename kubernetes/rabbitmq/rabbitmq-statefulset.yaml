@@ -1,0 +1,74 @@
+# Versi API Kubernetes yang digunakan untuk mendefinisikan StatefulSet
+apiVersion: apps/v1
+
+# Jenis objek
+kind: StatefulSet
+
+# Metadata untuk memberikan informasi tambahan tentang objek
+metadata:
+  # Nama StatefulSet
+  name: rabbitmq
+
+# Spesifikasi konfigurasi StatefulSet
+spec:
+  # Nama layanan yang digunakan oleh StatefulSet
+  serviceName: rabbitmq
+  
+  # Jumlah replika yang diinginkan untuk dikerjakan
+  replicas: 1
+  
+  # Selektor untuk menentukan pod-pod mana yang diatur oleh StatefulSet
+  selector:
+    matchLabels:
+      # Label pod yang diatur oleh StatefulSet
+      app: rabbitmq
+  
+  # Template untuk membuat pod-pod yang akan diatur oleh StatefulSet
+  template:
+    metadata:
+      # Label untuk pod-pod yang dibuat oleh template
+      labels:
+        app: rabbitmq
+    
+    # Spesifikasi pod yang akan dibuat
+    spec:
+      # Kontainer-kontainer yang akan dijalankan dalam pod
+      containers:
+      - name: rabbitmq
+        # Image Docker yang digunakan untuk kontainer
+        image: rabbitmq:3.11-management
+
+        # Port yang akan terbuka di dalam kontainer
+        ports:
+        - containerPort: 5672
+        - containerPort: 15672
+
+        # Mount path untuk volume yang akan digunakan oleh kontainer
+        volumeMounts:
+        - name: rabbitmq-data
+          # Path di dalam kontainer tempat volume akan di-mount
+          mountPath: /var/lib/rabbitmq/data
+
+        # Environment variables yang didefinisikan untuk kontainer
+        env:
+        - name: RABBITMQ_DEFAULT_USER
+          # Nilai variabel RABBITMQ_DEFAULT_USER
+          value: guest
+        - name: RABBITMQ_DEFAULT_PASS
+          # Nilai variabel RABBITMQ_DEFAULT_PASS
+          value: guest
+  
+  # Template untuk volume klaim yang akan digunakan oleh StatefulSet
+  volumeClaimTemplates:
+  - metadata:
+      # Nama volume klaim
+      name: rabbitmq-data
+    spec:
+      # Mode akses volume klaim
+      accessModes: [ "ReadWriteOnce" ]
+      
+      # Sumber daya yang diminta oleh volume klaim
+      resources:
+        requests:
+          # Ukuran penyimpanan yang diminta oleh volume klaim
+          storage: 1Gi
